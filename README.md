@@ -24,6 +24,7 @@
 - [Directory Structure](#-directory-structure)
 - [Getting Started & Local Setup](#-getting-started--local-setup)
 - [Environment Configuration](#-environment-configuration)
+- [Privacy & Security](#privacy--security)
 - [Disclaimer & Intellectual Property](#-disclaimer--intellectual-property)
 ---
 ##  Core Highlights
@@ -215,6 +216,11 @@ app/src/main/java/com/example/
 | :--- | :--- | :--- |
 | `GEMINI_API_KEY` | Google Gemini API Key for AI discovery & mood playlists | `AIzaSyDummyKey` (Triggers graceful fallback) |
 ---
+## Privacy & Security
+
+- [Privacy Policy](PRIVACY.md) — details on Android permissions, microphone handling, optional Gemini AI and Firebase sync usage, local storage, and third-party services.
+- [Security Policy](SECURITY.md) — supported versions, vulnerability scope, and private reporting instructions.
+
 ## ️ Disclaimer & Intellectual Property
 > **Educational & Portfolio Use Notice:**  
 > This project was developed strictly for **educational, research, and non-commercial portfolio demonstration** purposes.
