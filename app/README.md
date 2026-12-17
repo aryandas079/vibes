@@ -1,6 +1,6 @@
-# Musica - Advanced Android Music Player & Discovery App
+# Vibes - Advanced Android Music Player & Discovery App
 
-Musica is a modern, feature-rich Android music player and discovery application built with Kotlin and Jetpack Compose. It combines local data persistence, external music metadata APIs, real-time audio recognition, and AI-powered recommendations into a polished Material Design 3 experience.
+Vibes is a modern, feature-rich Android music player and discovery application built with Kotlin and Jetpack Compose. It combines local data persistence, external music metadata APIs, real-time audio recognition, and AI-powered recommendations into a polished Material Design 3 experience.
 
 ---
 
