@@ -1,4 +1,5 @@
-#  Vibes — Modern Android Music Discovery & Streaming Engine
+# Vibes — Modern Android Music Discovery & Streaming Engine
+
 [![Android](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin%202.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%7C%20Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
@@ -6,12 +7,16 @@
 [![Database](https://img.shields.io/badge/Persistence-Room%20(SQLite)-FFA000?style=flat-square&logo=sqlite&logoColor=white)](https://developer.android.com/training/data-storage/room)
 [![AI](https://img.shields.io/badge/AI-Google%20Gemini%201.5-8E75C2?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev)
 [![License](https://img.shields.io/badge/License-MIT%20(Educational)-green?style=flat-square)](#disclaimer--intellectual-property)
+
 **Vibes** is a feature-packed native Android music discovery and streaming application engineered with modern Android development best practices. Built from the ground up using **Kotlin**, **Jetpack Compose**, and **Material Design 3**, it seamlessly unifies local audio playback, multi-provider REST metadata resolution, AI-powered contextual recommendations, real-time karaoke lyrics, acoustic humming/ambient recognition, and cross-platform streaming deep links into a fluid, glassmorphic UI.
+
 ---
-##  Table of Contents
-- [Core Highlights](#-core-highlights)
-- [Architecture & System Design](#-architecture--system-design)
-- [Deep Dive: How Everything Works](#-deep-dive-how-everything-works)
+
+## Table of Contents
+
+- [Core Highlights](#core-highlights)
+- [Architecture & System Design](#architecture--system-design)
+- [Deep Dive: How Everything Works](#deep-dive-how-everything-works)
   - [1. Audio Playback & Streaming Engine](#1-audio-playback--streaming-engine)
   - [2. Multi-API Provider & Fallback Pipeline](#2-multi-api-provider--fallback-pipeline)
   - [3. Google Gemini AI Discovery & Mood Engine](#3-google-gemini-ai-discovery--mood-engine)
@@ -20,14 +25,17 @@
   - [6. Offline-First Storage & Room Persistence](#6-offline-first-storage--room-persistence)
   - [7. Streaming Hubs & Intent Launcher](#7-streaming-hubs--intent-launcher)
   - [8. System-Wide Floating Pill (PiP)](#8-system-wide-floating-pill-pip)
-- [Tech Stack & Libraries](#-tech-stack--libraries)
-- [Directory Structure](#-directory-structure)
-- [Getting Started & Local Setup](#-getting-started--local-setup)
-- [Environment Configuration](#-environment-configuration)
+- [Tech Stack & Libraries](#tech-stack--libraries)
+- [Directory Structure](#directory-structure)
+- [Getting Started & Local Setup](#getting-started--local-setup)
+- [Environment Configuration](#environment-configuration)
 - [Privacy & Security](#privacy--security)
-- [Disclaimer & Intellectual Property](#-disclaimer--intellectual-property)
+- [Disclaimer & Intellectual Property](#disclaimer--intellectual-property)
+- [Copyright](#copyright)
+
 ---
-##  Core Highlights
+
+## Core Highlights
 * **100% Declarative UI with Jetpack Compose & Material 3:** Modern, gesture-driven design featuring custom glassmorphism shaders, smooth transitions, expandable bottom sheets, and responsive layouts.
 * **Dual-Tier Audio Playback Engine:** Powered by Android `MediaPlayer`, low-latency wake locks, interactive queue reordering, loop/shuffle algorithms, and a real-time hardware-backed 5-band equalizer.
 * **Background Foreground Service:** Seamless audio playback with ongoing notification media controls and lock screen synchronization via `MediaPlaybackService`.
@@ -41,8 +49,10 @@
 * **Millisecond-Synced Karaoke Lyrics:** Real-time synchronized lyric scrolling powered by LRCLIB with bilingual translation support.
 * **Local Device Scanner & Offline Mode:** Scans local device storage via Android `MediaStore` for full offline playback.
 * **Cross-Platform Deep-Linking Hub:** Instant deep links directly into Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, SoundCloud, and TIDAL.
+
 ---
-##  Architecture & System Design
+
+## Architecture & System Design
 Vibes is built according to the **MVVM (Model-View-ViewModel)** architectural pattern following Google's official Android Architecture Guidelines and Unidirectional Data Flow (UDF) principles.
 ```
                     ┌─────────────────────────────────────────┐
@@ -73,8 +83,10 @@ Vibes is built according to the **MVVM (Model-View-ViewModel)** architectural pa
 1. **State:** The ViewModel exposes immutable `StateFlow<T>` objects (e.g., `currentSong`, `isPlaying`, `favoriteSongs`). Composables observe these flows and recompose automatically when state updates.
 2. **Events:** User interactions (taps, drags, seeks) trigger explicit ViewModel functions (e.g., `playSong()`, `togglePlayPause()`, `addToQueue()`).
 3. **Reactive Concurrency:** Coroutines with `viewModelScope` and `SupervisorJob` ensure non-blocking background network calls and database queries that automatically cancel if the lifecycle terminates.
+
 ---
-##  Deep Dive: How Everything Works
+
+## Deep Dive: How Everything Works
 ### 1. Audio Playback & Streaming Engine
 * **Location:** [`com.example.player.AudioPlayerManager`](app/src/main/java/com/example/player/AudioPlayerManager.kt) & [`MediaPlaybackService`](app/src/main/java/com/example/player/MediaPlaybackService.kt)
 * **How it works:**
@@ -128,8 +140,10 @@ Vibes is built according to the **MVVM (Model-View-ViewModel)** architectural pa
 * **How it works:**
   * Leverages Android `WindowManager` with `SYSTEM_ALERT_WINDOW` permission to create a floating overlay widget.
   * Users can pause, skip, and inspect current playback while using other Android applications.
+
 ---
-##  Tech Stack & Libraries
+
+## Tech Stack & Libraries
 | Category | Technologies / Libraries |
 | :--- | :--- |
 | **Language** | [Kotlin 2.0](https://kotlinlang.org) |
@@ -144,8 +158,10 @@ Vibes is built according to the **MVVM (Model-View-ViewModel)** architectural pa
 | **Generative AI** | Google Gemini API (`gemini-1.5-flash`) |
 | **External APIs** | Apple iTunes Search API, Deezer Public API, LRCLIB API, Lyrics.ovh |
 | **Build System** | Gradle (Kotlin DSL, `build.gradle.kts`), Version Catalogs (`libs.versions.toml`) |
+
 ---
-##  Directory Structure
+
+## Directory Structure
 ```text
 app/src/main/java/com/example/
 ├── data/
@@ -178,8 +194,10 @@ app/src/main/java/com/example/
     ├── LyricsEngine.kt           # LRC timestamp parsing & sync
     └── VibesHaptics.kt           # Custom tactile haptic feedback
 ```
+
 ---
-##  Getting Started & Local Setup
+
+## Getting Started & Local Setup
 ### Prerequisites
 * **Android Studio:** Arctic Fox (2020.3.1) or newer (Hedgehog / Iguana / Ladybug recommended).
 * **JDK:** Java 11 or Java 17.
@@ -210,18 +228,22 @@ app/src/main/java/com/example/
      ./gradlew assembleDebug
      ```
    * The debug APK will be generated at `app/build/outputs/apk/debug/app-debug.apk`.
+
 ---
-## ️ Environment Configuration
+
+## Environment Configuration
 | Variable | Description | Default |
 | :--- | :--- | :--- |
 | `GEMINI_API_KEY` | Google Gemini API Key for AI discovery & mood playlists | `AIzaSyDummyKey` (Triggers graceful fallback) |
+
 ---
+
 ## Privacy & Security
 
 - [Privacy Policy](PRIVACY.md) — details on Android permissions, microphone handling, optional Gemini AI and Firebase sync usage, local storage, and third-party services.
 - [Security Policy](SECURITY.md) — supported versions, vulnerability scope, and private reporting instructions.
 
-## ️ Disclaimer & Intellectual Property
+## Disclaimer & Intellectual Property
 > **Educational & Portfolio Use Notice:**  
 > This project was developed strictly for **educational, research, and non-commercial portfolio demonstration** purposes.
 >
